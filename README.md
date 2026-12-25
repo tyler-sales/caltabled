@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# caltabled
 
-## Getting Started
+A quiz that matches UC Berkeley students with tech and consulting clubs. You answer 14 quick questions and get three matches plus a wild card.
 
-First, run the development server:
+It runs entirely on your computer. Everything it uses is a free npm package: no accounts, API keys or hosted services.
+
+caltabled is an independent student project. It isn't affiliated with UC Berkeley or any club.
+
+## Run it
+
+You need Node 22.12 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://127.0.0.1:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Page | What it's for |
+|---|---|
+| `/` | Start the quiz |
+| `/about` | How matching works and what is stored |
+| `/review` | Approve or reject club drafts (owner only) |
+| `/stats` | Quiz counts and reported corrections (owner only) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`/review` and `/stats` only exist under `npm run dev`, which sets `BT_LOCAL_ADMIN=1`.
 
-## Learn More
+## Club data
 
-To learn more about Next.js, take a look at the following resources:
+Each club is one file in `data/clubs/`. The app picks up changes within a second.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Facts come from the club's own site or official campus pages. Anything a source doesn't state is `null` and shows as "Not listed".
+- Goal and vibe scores are a reading of those pages, not facts.
+- A club stays hidden until it's approved at `/review`, and it can't be approved without a source and a date.
+- Five made-up clubs in `data/test-clubs/` fill in until four real clubs are approved. Set `BT_TEST_CLUBS=0` to hide them.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run clubs:fetch -- https://example.org   # read a public page, respecting robots.txt
+npm run clubs:check                          # validate every club file
+npm run sprites                              # redraw all pixel art, including new club icons
+```
 
-## Deploy on Vercel
+Drafts are written by Claude in a Claude Code session. The app itself never calls an AI model.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Change the quiz or the matching
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/config/quiz.ts`: question wording, order and options
+- `src/config/weights.ts`: how much each trait counts
+- `src/lib/matching/`: filters, scoring, the wild card and explanations
+
+## Test
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build && npm run test:e2e
+```
+
+The end-to-end test needs a browser once: `npx playwright install chromium`.
+
+## Where things are stored
+
+Everything is in `.data/`, which Git ignores. Stop the server and delete that folder to start over.
+
+- `.data/pglite/`: the database, a real Postgres that runs inside the app
+- `.data/outbox/`: "emailed" results. Nothing is sent; open the newest `.html` file to use its link.
+
+Only one server can use the database at a time.
+
+See [docs/PLAN.md](docs/PLAN.md) for the build brief and [LEARN.md](LEARN.md) for how each part works.
