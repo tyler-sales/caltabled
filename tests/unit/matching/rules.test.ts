@@ -184,3 +184,24 @@ describe("explaining", () => {
     expect(goals).toBe("You want to leave with new skills and career growth. Our read is that this club is good for both.");
   });
 });
+
+describe("reasons across a result", () => {
+  it("don't repeat word for word when lookalike clubs have other strengths to mention", () => {
+    const [club] = CLUBS;
+    const twins = ["a", "b", "c", "d"].map((slug) => ({ ...club, slug, id: slug, name: slug }));
+    const answers = student({
+      interests: [club.interests[0]], formats: [club.formats[0]], size: club.size_band ?? "any", hours: "over_10", applications: "yes",
+    });
+    const [first, second] = matchClubs(answers, twins).matches;
+    expect(second.reasons).not.toEqual(first.reasons);
+  });
+});
+
+describe("hours that can pass the limit", () => {
+  const notesFor = (hours: Answers["hours"], hours_max: number) => matchClubs(student({ hours }), [makeClub("x", { hours_min: 6, hours_max })]).matches[0].notes.join(" ");
+  it("warns when a club's top end is above what the student can give", () => {
+    expect(notesFor("up_to_6", 12)).toContain("6 to 12 hours a week");
+    expect(notesFor("up_to_6", 6)).not.toContain("could go past");
+    expect(notesFor("over_10", 12)).not.toContain("could go past");
+  });
+});
