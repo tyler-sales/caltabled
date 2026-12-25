@@ -1,0 +1,60 @@
+{
+  "slug": "test-slide-deck-consulting",
+  "name": "Test Club: Slide Deck Consulting",
+  "pitch": "A pretend consulting team that advises lemonade stands on their go-to-market plans.",
+  "description": "This club is made up so the site can be tested. Imaginary teams spend a semester advising an imaginary lemonade stand, then present one very long slide deck in one very quiet room.",
+  "interests": [
+    "consulting",
+    "business_finance"
+  ],
+  "formats": [
+    "client_projects",
+    "speakers_networking"
+  ],
+  "goals": {
+    "career": 3,
+    "friends": 2,
+    "social": 2,
+    "skills": 2,
+    "challenge": 2,
+    "creative": 0
+  },
+  "vibe": {
+    "gatherings": {
+      "big_events": 2,
+      "small_hangouts": 1,
+      "mostly_work": 3
+    },
+    "rooms": {
+      "polished": 3,
+      "scrappy": 0,
+      "scholarly": 1,
+      "family": 2
+    },
+    "roles": {
+      "lead": 2,
+      "contribute": 3,
+      "learn": 1
+    },
+    "structure": 3,
+    "beginner": 1
+  },
+  "size_band": "large",
+  "size_note": "About 100 imaginary members",
+  "hours_min": 9,
+  "hours_max": 14,
+  "requires_application": true,
+  "deadline": "The 32nd of September",
+  "how_to_join": "Complete two rounds of imaginary interviews.",
+  "join_url": null,
+  "website_url": null,
+  "sprite_motif": "briefcase",
+  "source_urls": [],
+  "verified_at": null,
+  "is_test": true,
+  "review": {
+    "status": "approved",
+    "reviewed_at": null,
+    "notes": "Made up for testing. Not a real club."
+  }
+}

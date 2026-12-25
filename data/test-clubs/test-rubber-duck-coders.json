@@ -1,0 +1,60 @@
+{
+  "slug": "test-rubber-duck-coders",
+  "name": "Test Club: Rubber Duck Coders",
+  "pitch": "A pretend club that builds small apps and explains every bug to a rubber duck.",
+  "description": "This club is made up so the site can be tested. Imaginary members ship tiny apps in pairs, eat imaginary snacks, and present their favorite bug at the end of each month.",
+  "interests": [
+    "software",
+    "product"
+  ],
+  "formats": [
+    "build_projects",
+    "workshops"
+  ],
+  "goals": {
+    "career": 2,
+    "friends": 2,
+    "social": 1,
+    "skills": 3,
+    "challenge": 1,
+    "creative": 2
+  },
+  "vibe": {
+    "gatherings": {
+      "big_events": 1,
+      "small_hangouts": 3,
+      "mostly_work": 2
+    },
+    "rooms": {
+      "polished": 0,
+      "scrappy": 3,
+      "scholarly": 1,
+      "family": 2
+    },
+    "roles": {
+      "lead": 1,
+      "contribute": 3,
+      "learn": 3
+    },
+    "structure": 1,
+    "beginner": 3
+  },
+  "size_band": "small",
+  "size_note": "About 20 imaginary members",
+  "hours_min": 2,
+  "hours_max": 4,
+  "requires_application": false,
+  "deadline": null,
+  "how_to_join": "Imagine showing up to any meeting.",
+  "join_url": null,
+  "website_url": null,
+  "sprite_motif": "laptop",
+  "source_urls": [],
+  "verified_at": null,
+  "is_test": true,
+  "review": {
+    "status": "approved",
+    "reviewed_at": null,
+    "notes": "Made up for testing. Not a real club."
+  }
+}

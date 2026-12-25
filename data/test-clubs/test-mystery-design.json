@@ -1,0 +1,58 @@
+{
+  "slug": "test-mystery-design",
+  "name": "Test Club: Mystery Design Circle",
+  "pitch": "A pretend design club that forgot to write anything down about itself.",
+  "description": "This club is made up so the site can be tested. It leaves almost every fact blank on purpose, to check how the site handles clubs that share very little about themselves.",
+  "interests": [
+    "design"
+  ],
+  "formats": [
+    "community"
+  ],
+  "goals": {
+    "career": null,
+    "friends": 2,
+    "social": null,
+    "skills": null,
+    "challenge": null,
+    "creative": 3
+  },
+  "vibe": {
+    "gatherings": {
+      "big_events": null,
+      "small_hangouts": 2,
+      "mostly_work": null
+    },
+    "rooms": {
+      "polished": null,
+      "scrappy": null,
+      "scholarly": null,
+      "family": 2
+    },
+    "roles": {
+      "lead": null,
+      "contribute": null,
+      "learn": null
+    },
+    "structure": 0,
+    "beginner": null
+  },
+  "size_band": null,
+  "size_note": null,
+  "hours_min": null,
+  "hours_max": null,
+  "requires_application": null,
+  "deadline": null,
+  "how_to_join": null,
+  "join_url": null,
+  "website_url": null,
+  "sprite_motif": "palette",
+  "source_urls": [],
+  "verified_at": null,
+  "is_test": true,
+  "review": {
+    "status": "approved",
+    "reviewed_at": null,
+    "notes": "Made up for testing. Not a real club."
+  }
+}

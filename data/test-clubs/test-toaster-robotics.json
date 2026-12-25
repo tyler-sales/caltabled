@@ -1,0 +1,60 @@
+{
+  "slug": "test-toaster-robotics",
+  "name": "Test Club: Toaster Robotics",
+  "pitch": "A pretend robotics crew teaching toasters to walk, one slice at a time.",
+  "description": "This club is made up so the site can be tested. Imaginary builders meet in an imaginary garage to race walking toasters. No experience, tools or bread are needed.",
+  "interests": [
+    "hardware_robotics",
+    "social_impact"
+  ],
+  "formats": [
+    "build_projects",
+    "competitions"
+  ],
+  "goals": {
+    "career": 1,
+    "friends": 2,
+    "social": 2,
+    "skills": 3,
+    "challenge": 3,
+    "creative": 2
+  },
+  "vibe": {
+    "gatherings": {
+      "big_events": 2,
+      "small_hangouts": 1,
+      "mostly_work": 3
+    },
+    "rooms": {
+      "polished": 0,
+      "scrappy": 3,
+      "scholarly": 1,
+      "family": 1
+    },
+    "roles": {
+      "lead": 2,
+      "contribute": 3,
+      "learn": 2
+    },
+    "structure": 2,
+    "beginner": 2
+  },
+  "size_band": "large",
+  "size_note": "About 90 imaginary members",
+  "hours_min": 3,
+  "hours_max": 6,
+  "requires_application": false,
+  "deadline": null,
+  "how_to_join": "Follow the smell of imaginary toast.",
+  "join_url": null,
+  "website_url": null,
+  "sprite_motif": "robot",
+  "source_urls": [],
+  "verified_at": null,
+  "is_test": true,
+  "review": {
+    "status": "approved",
+    "reviewed_at": null,
+    "notes": "Made up for testing. Not a real club."
+  }
+}

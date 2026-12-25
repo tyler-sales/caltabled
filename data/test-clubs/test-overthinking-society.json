@@ -1,0 +1,60 @@
+{
+  "slug": "test-overthinking-society",
+  "name": "Test Club: The Overthinking Society",
+  "pitch": "A pretend reading group for people who fit a model to their lunch orders.",
+  "description": "This club is made up so the site can be tested. Imaginary members read a paper a week, argue about error bars, and enter an imaginary data contest every semester.",
+  "interests": [
+    "ai_data",
+    "software"
+  ],
+  "formats": [
+    "competitions",
+    "speakers_networking"
+  ],
+  "goals": {
+    "career": 2,
+    "friends": 1,
+    "social": 0,
+    "skills": 3,
+    "challenge": 3,
+    "creative": 1
+  },
+  "vibe": {
+    "gatherings": {
+      "big_events": 1,
+      "small_hangouts": 2,
+      "mostly_work": 3
+    },
+    "rooms": {
+      "polished": 1,
+      "scrappy": 1,
+      "scholarly": 3,
+      "family": 0
+    },
+    "roles": {
+      "lead": 1,
+      "contribute": 2,
+      "learn": 2
+    },
+    "structure": 2,
+    "beginner": 1
+  },
+  "size_band": "medium",
+  "size_note": "About 50 imaginary members",
+  "hours_min": 5,
+  "hours_max": 8,
+  "requires_application": true,
+  "deadline": "Never, because this club is not real",
+  "how_to_join": "Send an imaginary application and wait forever.",
+  "join_url": null,
+  "website_url": null,
+  "sprite_motif": "brain",
+  "source_urls": [],
+  "verified_at": null,
+  "is_test": true,
+  "review": {
+    "status": "approved",
+    "reviewed_at": null,
+    "notes": "Made up for testing. Not a real club."
+  }
+}
