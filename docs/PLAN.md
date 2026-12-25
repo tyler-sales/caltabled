@@ -1,9 +1,9 @@
-# berkeleytable: build brief
+# caltabled: build brief
 
 A retro quiz that matches UC Berkeley students with tech and consulting clubs. Result: top 3 clubs plus 1 wild card. Based on the owner's `berkleytable.md`, with the owner's later changes applied.
 
 ## Owner's changes to the original plan
-- The site name is **berkeleytable**.
+- The site and repo name is **caltabled**.
 - Localhost only. Everything is free and comes from npm. No accounts, no hosted services, no paid APIs.
 - So Supabase is replaced by **PGlite** (real Postgres as an npm package, stored in `.data/`), and Vercel by `npm run dev`. The SQL stays Supabase-compatible.
 - Email is written to a **local outbox** (`.data/outbox/`). Nothing is sent.

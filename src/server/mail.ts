@@ -10,7 +10,7 @@ const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt
 export function sendMagicLink(email: string, link: string): string {
   const dir = outbox();
   mkdirSync(dir, { recursive: true, mode: 0o700 });
-  const subject = "Your berkeleytable results";
+  const subject = "Your caltabled results";
   const intro = "Open this link to sign in and keep your results. It works once, for 15 minutes.";
   const outro = "If you didn't ask for this, you can ignore it.";
   const base = path.join(dir, `${new Date().toISOString().replace(/[:.]/g, "-")}-${randomBytes(4).toString("hex")}`);
