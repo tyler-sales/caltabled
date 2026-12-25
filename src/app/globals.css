@@ -1,26 +1,204 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #f4f4f6;
+  --ink: #1b1b1e;
+  --ink-2: #55555c;
+  --line: #dcdce1;
+  --control: #82828a;
+  --brand: #002676;
+  --brand-hover: #0a3a9c;
+  --on-brand: #ffffff;
+  --danger: #b3261e;
+  --sky: #c4e2fb;
+  --ground: #dde3ee;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #111114;
+    --surface: #1c1c20;
+    --ink: #f3f3f5;
+    --ink-2: #b0b0b8;
+    --line: #37373d;
+    --control: #8b8b94;
+    --brand: #adc4ff;
+    --brand-hover: #c8d7ff;
+    --on-brand: #00194f;
+    --danger: #ffb4ab;
+    --sky: #22387f;
+    --ground: #3a4a78;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-on-brand: var(--on-brand);
+  --color-danger: var(--danger);
+  --color-accent: var(--accent);
+  --color-tint: var(--tint);
+  --font-sans: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* A subtree in one question's or category's color. The variables come from accentVars(). */
+.accented {
+  --accent: var(--accent-light);
+  --tint: var(--tint-light);
+}
+@media (prefers-color-scheme: dark) {
+  .accented {
+    --accent: var(--accent-dark);
+    --tint: var(--tint-dark);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-block: 1rem 7rem;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent, var(--brand));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  /* Headings get focus from code so screen readers start there. They aren't controls. */
+  :is(h1, h2)[tabindex="-1"]:focus {
+    outline: none;
+  }
+  button:not(:disabled),
+  summary,
+  label:has(input:not(:disabled)) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .page {
+    width: 100%;
+    max-width: 68rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  /* Reading width, still lined up with the header's left edge. */
+  .page-narrow > * {
+    max-width: 46rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    background: var(--brand);
+    color: var(--on-brand);
+    transition: background-color 150ms;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--brand-hover);
+  }
+  .btn:disabled {
+    opacity: 0.6;
+  }
+  .btn:focus-visible {
+    border-radius: 0.75rem;
+  }
+  .btn-quiet {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--control);
+  }
+  .btn-quiet:hover:not(:disabled) {
+    background: var(--surface);
+  }
+  .btn-danger {
+    background: transparent;
+    color: var(--danger);
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
+  }
+  .link {
+    color: var(--accent, var(--brand));
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+  /* A link on its own line gets a full-size tap target. */
+  .link-row {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    font-size: 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--control);
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .sprite {
+    image-rendering: pixelated;
+    flex: none;
+    max-width: none;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.arrive {
+  animation: arrive 220ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
